@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Perusahaan - FIFGROUP</title>
+    <script>
+        try {
+            const savedTheme = localStorage.getItem("magang-color-theme");
+            if (savedTheme === "light" || savedTheme === "dark") {
+                document.documentElement.dataset.theme = savedTheme;
+            }
+        } catch (error) {
+            if (error.name !== "SecurityError") {
+                throw error;
+            }
+            console.warn("Theme preference could not be restored in this browser context.");
+        }
+    </script>
+    <script>
+        const introNavigation = performance.getEntriesByType("navigation")[0];
+        const isReloadNavigation = Boolean(introNavigation && introNavigation.type === "reload");
+        let showMagangIntro = isReloadNavigation;
+        try {
+            if (isReloadNavigation) {
+                sessionStorage.setItem("magang-intro-visited", "true");
+            } else if (introNavigation && introNavigation.type === "back_forward") {
+                showMagangIntro = false;
+            } else {
+                showMagangIntro = sessionStorage.getItem("magang-intro-visited") !== "true";
+                if (showMagangIntro) {
+                    sessionStorage.setItem("magang-intro-visited", "true");
+                }
+            }
+        } catch (error) {
+            if (error.name !== "SecurityError") {
+                throw error;
+            }
+            console.warn("Intro preference could not be stored in this browser context.");
+            showMagangIntro = isReloadNavigation || !(introNavigation && introNavigation.type === "back_forward");
+        }
+        window.showMagangIntro = showMagangIntro;
+        if (showMagangIntro) {
+            document.documentElement.classList.add("intro-pending");
+        }
+    </script>
+    <script>
+        const navigationEntry = performance.getEntriesByType("navigation")[0];
+        if (navigationEntry && navigationEntry.type === "reload") {
+            history.scrollRestoration = "manual";
+            if (window.location.hash) {
+                history.replaceState(history.state, "", window.location.pathname + window.location.search);
+            }
+            const resetPageScroll = () => {
+                const previousScrollBehavior = document.documentElement.style.scrollBehavior;
+                document.documentElement.style.scrollBehavior = "auto";
+                window.scrollTo(0, 0);
+                window.requestAnimationFrame(() => {
+                    window.scrollTo(0, 0);
+                    window.requestAnimationFrame(() => {
+                        window.scrollTo(0, 0);
+                        document.documentElement.style.scrollBehavior = previousScrollBehavior;
+                    });
+                });
+            };
+            resetPageScroll();
+            window.addEventListener("pageshow", () => {
+                resetPageScroll();
+                window.setTimeout(resetPageScroll, 0);
+            }, { once: true });
+            window.addEventListener("pagehide", () => {
+                history.scrollRestoration = "auto";
+            }, { once: true });
+        }
+    </script>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/company.css">
+</head>
+<body class="company-page">
+    <header class="main-header">
+        <a class="brand" href="../index.html" aria-label="Kembali ke beranda laporan" data-home-link>
+            <img class="brand-logo" src="../assets/images/logo-fif-group.jpg" alt="Logo FIFGROUP">
+            <span class="brand-copy">
+                <strong>FIF GROUP</strong>
+                <small>SMKN 20 Jakarta · 2026</small>
+            </span>
+        </a>
+        <nav aria-label="Navigasi profil FIFGROUP">
+            <a href="../index.html" data-home-link>Beranda</a>
+            <a href="#ringkasan" aria-current="location"><span aria-hidden="true">▦</span> Profil Perusahaan</a>
+            <a href="#layanan">Layanan</a>
+            <a href="#sejarah">Sejarah</a>
+            <a href="#lokasi">Lokasi</a>
+            <a href="#sumber">Sumber</a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Aktifkan tema terang" aria-pressed="false">
+            <span class="theme-toggle-icon" aria-hidden="true">☼</span>
+            <span class="theme-toggle-label">Terang</span>
+        </button>
+    </header>
+
+    <section class="company-hero" id="ringkasan">
+        <div class="company-hero-content">
+            <div class="company-hero-copy">
+                <p class="eyebrow"><span class="status-dot"></span> PROFIL PERUSAHAAN · FIFGROUP</p>
+                <h1>FIF <span>GROUP</span></h1>
+                <p class="company-hero-description">PT Federal International Finance (FIFGROUP) adalah perusahaan jasa keuangan dan pembiayaan yang melayani kebutuhan konsumen di Indonesia serta merupakan bagian dari PT Astra International Tbk.</p>
+                <a class="company-button" href="https://fifgroup.co.id/" target="_blank" rel="noopener noreferrer">Kunjungi Website Resmi <span aria-hidden="true">↗</span></a>
+            </div>
+            <figure class="company-hero-visual">
+                <img src="../assets/images/fif-head-office.png" alt="Gedung kantor FIFGROUP Menara FIF" fetchpriority="high">
+                <figcaption>Kantor pusat FIFGROUP · Menara FIF</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <main class="company-content">
+        <section class="company-section" aria-labelledby="biodata-heading">
+            <div class="section-heading">
+                <span class="section-number">01 / IDENTITAS</span>
+                <h2 id="biodata-heading">Biodata Perusahaan</h2>
+            </div>
+            <dl class="biodata-grid">
+                <div><dt>Nama Lengkap</dt><dd>PT Federal International Finance</dd></div>
+                <div><dt>Nama Merek</dt><dd>FIFGROUP</dd></div>
+                <div><dt>Tahun Berdiri</dt><dd>1989 <small>Catatan tahun perusahaan</small></dd></div>
+                <div><dt>Perusahaan Induk</dt><dd>PT Astra International Tbk</dd></div>
+                <div><dt>Bidang Usaha</dt><dd>Jasa keuangan dan pembiayaan</dd></div>
+                <div><dt>Status Pengawasan</dt><dd>Berizin dan diawasi OJK</dd></div>
+                <div><dt>Jangkauan Operasional</dt><dd>Jaringan layanan FIFGROUP di Indonesia</dd></div>
+                <div><dt>Jumlah Jaringan</dt><dd>Angka terkini belum dicantumkan <small><a href="https://www.fifgroup.co.id/cabang-fifgroup?from=FOOTER" target="_blank" rel="noopener noreferrer">Lihat direktori cabang resmi ↗</a></small></dd></div>
+                <div><dt>Kantor Pusat</dt><dd>Menara FIF, Jakarta Selatan</dd></div>
+                <div><dt>Website Resmi</dt><dd><a href="https://fifgroup.co.id/" target="_blank" rel="noopener noreferrer">fifgroup.co.id ↗</a></dd></div>
+            </dl>
+        </section>
+
+        <section class="company-section" id="layanan" aria-labelledby="layanan-heading">
+            <div class="section-heading">
+                <span class="section-number">02 / PORTOFOLIO</span>
+                <h2 id="layanan-heading">Lini Bisnis dan Layanan Pembiayaan</h2>
+                <p class="section-intro">FIFGROUP menyediakan pembiayaan konsumen dengan skema konvensional dan syariah. Menurut <a href="https://fifgroup.co.id/informasi-umum" target="_blank" rel="noopener noreferrer">informasi resmi perusahaan</a>, ruang lingkupnya mencakup pembiayaan investasi dan modal kerja; pembiayaan multiguna, sewa operasi dan/atau kegiatan berbasis fee; pembiayaan syariah melalui akad jual beli, investasi, dan/atau jasa; serta kegiatan lain yang disetujui OJK, merujuk POJK 35/2018 jo. POJK 46/2024.</p>
+            </div>
+            <div class="service-grid">
+                <article class="service-card">
+                    <span class="service-icon" aria-hidden="true">MC</span>
+                    <h3>FIFASTRA</h3>
+                    <p>Pembiayaan kepemilikan sepeda motor Honda. FIFGROUP menyebut skema konvensional maupun syariah tersedia sesuai produk.</p>
+                    <a class="service-link" href="https://fifgroup.co.id/fifastra" target="_blank" rel="noopener noreferrer">Lihat layanan resmi <span aria-hidden="true">↗</span></a>
+                </article>
+                <article class="service-card">
+                    <span class="service-icon" aria-hidden="true">EV</span>
+                    <h3>SPEKTRA</h3>
+                    <p>Pembiayaan multi-product untuk elektronik, perabot rumah tangga, furnitur, gadget, produk gaya hidup, dan kebutuhan konsumen lainnya.</p>
+                    <a class="service-link" href="https://fifgroup.co.id/spektra" target="_blank" rel="noopener noreferrer">Lihat layanan resmi <span aria-hidden="true">↗</span></a>
+                </article>
+                <article class="service-card">
+                    <span class="service-icon" aria-hidden="true">DP</span>
+                    <h3>DANASTRA</h3>
+                    <p>Pembiayaan multiguna dalam bentuk fasilitas dana untuk membantu memenuhi kebutuhan masyarakat, sesuai persyaratan produk.</p>
+                    <a class="service-link" href="https://fifgroup.co.id/danastra" target="_blank" rel="noopener noreferrer">Lihat layanan resmi <span aria-hidden="true">↗</span></a>
+                </article>
+                <article class="service-card">
+                    <span class="service-icon" aria-hidden="true">UM</span>
+                    <h3>FINATRA</h3>
+                    <p>Pembiayaan produktif untuk membantu pelaku usaha mikro, kecil, dan menengah (UMKM) mengembangkan usahanya.</p>
+                    <a class="service-link" href="https://fifgroup.co.id/finatra" target="_blank" rel="noopener noreferrer">Lihat layanan resmi <span aria-hidden="true">↗</span></a>
+                </article>
+                <article class="service-card">
+                    <span class="service-icon" aria-hidden="true">SH</span>
+                    <h3>AMITRA</h3>
+                    <p>Pembiayaan syariah yang berfokus pada perjalanan religi, termasuk Haji Plus, Haji Reguler, dan Umrah.</p>
+                    <a class="service-link" href="https://fifgroup.co.id/amitra" target="_blank" rel="noopener noreferrer">Lihat layanan resmi <span aria-hidden="true">↗</span></a>
+                </article>
+            </div>
+        </section>
+
+        <section class="company-section" id="sejarah" aria-labelledby="sejarah-heading">
+            <div class="section-heading">
+                <span class="section-number">03 / PERJALANAN</span>
+                <h2 id="sejarah-heading">Sejarah dan Perjalanan FIFGROUP</h2>
+            </div>
+            <div class="timeline" aria-label="Linimasa sejarah FIFGROUP">
+                <article class="timeline-item" tabindex="0"><time datetime="1989-05">Mei 1989</time><div><h3>Didirikan sebagai Mitrapusaka</h3><p>PT Federal International Finance mencatat perusahaan didirikan dengan nama PT Mitrapusaka Artha Finance.</p></div></article>
+                <article class="timeline-item" tabindex="0"><time datetime="1991">1991</time><div><h3>Menjadi Federal International Finance</h3><p>Perusahaan mengubah nama menjadi PT Federal International Finance. Profil resmi juga mencatat izin usaha dari Menteri Keuangan untuk kegiatan pembiayaan.</p></div></article>
+                <article class="timeline-item" tabindex="0"><time datetime="1996">1996</time><div><h3>Fokus Pembiayaan Honda</h3><p>FIFGROUP mulai memfokuskan pembiayaan konsumen retail pada sepeda motor Honda untuk memenuhi kebutuhan pasar.</p></div></article>
+                <article class="timeline-item" tabindex="0"><time datetime="2013-05">Mei 2013</time><div><h3>Peluncuran Merek FIFGROUP</h3><p>Identitas merek FIFGROUP diluncurkan untuk menaungi layanan pembiayaan perusahaan.</p></div></article>
+                <article class="timeline-item" tabindex="0"><time>Saat ini</time><div><h3>Lima Lini Bisnis</h3><p>FIFGROUP mengembangkan FIFASTRA, SPEKTRA, DANASTRA, FINATRA, dan AMITRA dalam skema konvensional maupun syariah.</p></div></article>
+            </div>
+
+            <div class="ownership-note">
+                <h3>FIFGROUP dalam Kelompok Usaha Astra</h3>
+                <p>PT Astra International Tbk menempatkan FIFGROUP dalam portofolio bisnis jasa keuangannya. Astra menjelaskan bahwa FIFGROUP menyediakan fasilitas pembiayaan konsumen melalui lima lini bisnis, termasuk pembiayaan kendaraan, multiguna, multi-product, perjalanan religi, dan UMKM. <a href="https://www.astra.co.id/business/financial-services/fifgroup" target="_blank" rel="noopener noreferrer">Baca profil FIFGROUP di Astra ↗</a></p>
+                <dl class="shareholding-grid">
+                    <div><dt>PT Astra International Tbk · saham tercatat</dt><dd>279.999.900</dd></div>
+                    <div><dt>PT Arya Kharisma · saham tercatat</dt><dd>100</dd></div>
+                </dl>
+                <p class="source-caveat">Angka di atas mengikuti kolom kepemilikan pada halaman Informasi Umum FIFGROUP. Halaman tersebut tidak mencantumkan tanggal efektif data; angka ini tidak dikonversi menjadi persentase dan perlu dicocokkan dengan dokumen resmi terbaru.</p>
+                <p>Halaman resmi yang dirujuk menyebut badan usaha didirikan pada 1989, tetapi tidak menetapkan seorang individu sebagai pendiri. Karena itu, nama pendiri perorangan tidak dicantumkan tanpa sumber korporasi yang mendukung.</p>
+            </div>
+        </section>
+
+        <section class="company-section" id="lokasi" aria-labelledby="lokasi-heading">
+            <div class="section-heading">
+                <span class="section-number">04 / LOKASI</span>
+                <h2 id="lokasi-heading">Lokasi Kantor Pusat FIFGROUP</h2>
+            </div>
+            <div class="location-layout">
+                <article class="head-office-card">
+                    <div class="location-pin" aria-hidden="true">⌖</div>
+                    <p class="location-label">KANTOR PUSAT</p>
+                    <h3>Menara FIF</h3>
+                    <address>
+                        Jl. T.B. Simatupang Kav. 15<br>
+                        Cilandak, Jakarta Selatan<br>
+                        DKI Jakarta 12440, Indonesia
+                    </address>
+                    <a class="maps-button" href="https://www.google.com/maps/search/?api=1&amp;query=Menara+FIF%2C+Jl.+T.B.+Simatupang+Kav.+15%2C+Cilandak%2C+Jakarta+Selatan%2C+DKI+Jakarta+12440" target="_blank" rel="noopener noreferrer">Lihat Lokasi di Google Maps <span aria-hidden="true">↗</span></a>
+                </article>
+                <div class="map-frame">
+                    <iframe title="Peta Menara FIF" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Menara+FIF%2C+Jl.+T.B.+Simatupang+Kav.+15%2C+Cilandak%2C+Jakarta+Selatan%2C+DKI+Jakarta+12440&amp;output=embed"></iframe>
+                </div>
+            </div>
+
+            <article class="internship-location-card">
+                <p class="location-label">TEMPAT KEGIATAN MAGANG</p>
+                <h3>Lokasi Kegiatan Magang</h3>
+                <div class="internship-grid">
+                    <div><span>Perusahaan</span><strong>PT Federal International Finance (FIFGROUP)</strong></div>
+                    <div><span>Cabang</span><strong>16200 - Jakarta Selatan II</strong></div>
+                    <div><span>HRD / Penerima Peserta Magang</span><strong>Bapak Firmansyah</strong></div>
+                    <div><span>Pembimbing Awal Kegiatan Magang</span><strong>Bapak Firmansyah</strong></div>
+                    <div><span>Pembimbing Divisi Fidusia</span><strong>Ibu Desi Atalia</strong></div>
+                    <div><span>Jenis Tempat</span><strong>Kantor Cabang</strong></div>
+                    <div><span>Wilayah</span><strong>Jakarta Selatan</strong></div>
+                    <div><span>Nama Gedung/Lokasi</span><strong>FATMAWATI CITY CENTER</strong></div>
+                    <div><span>Area</span><strong>Sekitar Jalan Fatmawati Raya</strong></div>
+                    <div><span>Durasi</span><strong>2 bulan</strong></div>
+                    <div><span>Periode</span><strong>1 Oktober 2026 — 30 November 2026</strong></div>
+                </div>
+                <div class="internship-address">
+                    <span>Alamat Lengkap</span>
+                    <address>FATMAWATI CITY CENTER, JL. RS FATMAWATI.5, Jl. Botany Hills No.KEL 6, RT.8/RW.CLUSTER, Cilandak Bar., Kec. Cilandak, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12430</address>
+                    <a class="maps-button internship-maps-button" href="https://www.google.com/maps/search/?api=1&amp;query=FATMAWATI%20CITY%20CENTER%2C%20JL.%20RS%20FATMAWATI.5%2C%20Jl.%20Botany%20Hills%20No.KEL%206%2C%20RT.8%2FRW.CLUSTER%2C%20Cilandak%20Bar.%2C%20Kec.%20Cilandak%2C%20Kota%20Jakarta%20Selatan%2C%20Daerah%20Khusus%20Ibukota%20Jakarta%2012430" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                        Lihat Lokasi di Google Maps <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+                <div class="internship-mentoring">
+                    <p>Selama melaksanakan kegiatan magang di FIFGROUP Cabang 16200 Jakarta Selatan II, saya diterima oleh <strong>Bapak Firmansyah</strong> selaku HRD yang juga memberikan arahan dan bimbingan pada awal pelaksanaan kegiatan magang.</p>
+                    <p>Selanjutnya, selama menjalankan kegiatan di Divisi Fidusia, saya mendapatkan bimbingan dari <strong>Ibu Desi Atalia</strong> yang membantu saya memahami pekerjaan serta memberikan arahan dalam menggunakan sistem operasional perusahaan, khususnya FIMS dan FIF APPS.</p>
+                </div>
+                <p class="internship-note">Kegiatan magang dilaksanakan di lingkungan kerja perusahaan pembiayaan untuk mengenal aktivitas operasional secara langsung.</p>
+            </article>
+        </section>
+
+        <section class="company-section" aria-labelledby="visi-heading">
+            <div class="section-heading">
+                <span class="section-number">05 / TUJUAN</span>
+                <h2 id="visi-heading">Visi dan Misi Perusahaan</h2>
+                <p class="section-intro">Rumusan berikut tercantum pada halaman Informasi Umum resmi FIFGROUP. <a href="https://fifgroup.co.id/informasi-umum" target="_blank" rel="noopener noreferrer">Lihat sumber visi dan misi ↗</a></p>
+            </div>
+            <div class="vision-grid">
+                <article class="vision-card">
+                    <span aria-hidden="true">◎</span>
+                    <h3>Visi FIFGROUP</h3>
+                    <p>Menjadi pemimpin industri yang dikagumi secara nasional.</p>
+                    <p>Visi ini menggambarkan komitmen FIFGROUP untuk menjadi perusahaan pembiayaan yang unggul, terpercaya, dan mampu memberikan pelayanan terbaik kepada masyarakat Indonesia.</p>
+                </article>
+                <article class="vision-card">
+                    <span aria-hidden="true">≡</span>
+                    <h3>Misi FIFGROUP</h3>
+                    <p>Membawa kehidupan yang lebih baik untuk masyarakat.</p>
+                    <p>FIFGROUP berkomitmen untuk memberikan solusi pembiayaan yang dapat membantu memenuhi kebutuhan masyarakat, mendukung perkembangan usaha, serta meningkatkan kualitas kehidupan melalui layanan pembiayaan yang mudah diakses, bertanggung jawab, dan berorientasi pada kepuasan pelanggan.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="company-section sources-section" id="sumber" aria-labelledby="sumber-heading">
+            <div class="section-heading">
+                <span class="section-number">06 / REFERENSI</span>
+                <h2 id="sumber-heading">Sumber Informasi</h2>
+                <p class="section-intro">Informasi perusahaan diperiksa pada sumber resmi berikut pada 3 Desember 2026. Data cabang dan kepemilikan yang tidak memiliki tanggal efektif ditandai agar tidak disalahartikan sebagai angka terbaru.</p>
+            </div>
+            <ul class="source-list">
+                <li><a href="https://fifgroup.co.id/informasi-umum" target="_blank" rel="noopener noreferrer">Informasi Umum FIFGROUP · sejarah, visi-misi, lingkup usaha, dan pemegang saham <span>↗</span></a></li>
+                <li><a href="https://www.astra.co.id/business/financial-services/fifgroup" target="_blank" rel="noopener noreferrer">Astra · profil FIFGROUP dalam jasa keuangan <span>↗</span></a></li>
+                <li><a href="https://www.astra.co.id/business/financial-services" target="_blank" rel="noopener noreferrer">Astra · portofolio bisnis jasa keuangan <span>↗</span></a></li>
+                <li><a href="https://fifgroup.co.id/" target="_blank" rel="noopener noreferrer">Website resmi FIFGROUP · alamat dan layanan <span>↗</span></a></li>
+                <li><a href="https://www.fifgroup.co.id/cabang-fifgroup?from=FOOTER" target="_blank" rel="noopener noreferrer">Direktori cabang resmi FIFGROUP <span>↗</span></a></li>
+                <li><a href="https://fifgroup.co.id/fifastra" target="_blank" rel="noopener noreferrer">FIFASTRA · pembiayaan sepeda motor Honda <span>↗</span></a></li>
+                <li><a href="https://fifgroup.co.id/spektra" target="_blank" rel="noopener noreferrer">SPEKTRA · pembiayaan multi-product <span>↗</span></a></li>
+                <li><a href="https://fifgroup.co.id/danastra" target="_blank" rel="noopener noreferrer">DANASTRA · fasilitas dana multiguna <span>↗</span></a></li>
+                <li><a href="https://fifgroup.co.id/finatra" target="_blank" rel="noopener noreferrer">FINATRA · pembiayaan produktif UMKM <span>↗</span></a></li>
+                <li><a href="https://www.fifgroup.co.id/amitra" target="_blank" rel="noopener noreferrer">AMITRA · pembiayaan syariah Haji dan Umrah <span>↗</span></a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>Laporan Magang Industri <span class="footer-divider">/</span> Profil FIFGROUP <span class="footer-divider">/</span> 2026</p>
+    </footer>
+    <script src="../js/script.js"></script>
+</body>
+</html>

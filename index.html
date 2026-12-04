@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Magang Industri</title>
+    <script>
+        try {
+            const savedTheme = localStorage.getItem("magang-color-theme");
+            if (savedTheme === "light" || savedTheme === "dark") {
+                document.documentElement.dataset.theme = savedTheme;
+            }
+        } catch (error) {
+            if (error.name !== "SecurityError") {
+                throw error;
+            }
+            console.warn("Theme preference could not be restored in this browser context.");
+        }
+    </script>
+    <script>
+        const introNavigation = performance.getEntriesByType("navigation")[0];
+        const isReloadNavigation = Boolean(introNavigation && introNavigation.type === "reload");
+        let showMagangIntro = isReloadNavigation;
+        try {
+            if (isReloadNavigation) {
+                sessionStorage.setItem("magang-intro-visited", "true");
+            } else if (introNavigation && introNavigation.type === "back_forward") {
+                showMagangIntro = false;
+            } else {
+                showMagangIntro = sessionStorage.getItem("magang-intro-visited") !== "true";
+                if (showMagangIntro) {
+                    sessionStorage.setItem("magang-intro-visited", "true");
+                }
+            }
+        } catch (error) {
+            if (error.name !== "SecurityError") {
+                throw error;
+            }
+            console.warn("Intro preference could not be stored in this browser context.");
+            showMagangIntro = isReloadNavigation || !(introNavigation && introNavigation.type === "back_forward");
+        }
+        window.showMagangIntro = showMagangIntro;
+        if (showMagangIntro) {
+            document.documentElement.classList.add("intro-pending");
+        }
+    </script>
+    <script>
+        const navigationEntry = performance.getEntriesByType("navigation")[0];
+        let resetScrollOnLoad = Boolean(navigationEntry && navigationEntry.type === "reload");
+        try {
+            resetScrollOnLoad = resetScrollOnLoad || sessionStorage.getItem("magang-reset-home-scroll") === "true";
+            if (resetScrollOnLoad) {
+                sessionStorage.removeItem("magang-reset-home-scroll");
+            }
+        } catch (error) {
+            if (error.name !== "SecurityError") {
+                throw error;
+            }
+            console.warn("Scroll preference could not be restored in this browser context.");
+        }
+
+        if (resetScrollOnLoad) {
+            history.scrollRestoration = "manual";
+            if (navigationEntry && navigationEntry.type === "reload" && window.location.hash) {
+                history.replaceState(history.state, "", window.location.pathname + window.location.search);
+            }
+            const resetBerandaScroll = () => {
+                const previousScrollBehavior = document.documentElement.style.scrollBehavior;
+                document.documentElement.style.scrollBehavior = "auto";
+                window.scrollTo(0, 0);
+                window.requestAnimationFrame(() => {
+                    window.scrollTo(0, 0);
+                    window.requestAnimationFrame(() => {
+                        window.scrollTo(0, 0);
+                        document.documentElement.style.scrollBehavior = previousScrollBehavior;
+                    });
+                });
+            };
+            resetBerandaScroll();
+            window.addEventListener("pageshow", () => {
+                resetBerandaScroll();
+                window.setTimeout(resetBerandaScroll, 0);
+            }, { once: true });
+            window.addEventListener("pagehide", () => {
+                history.scrollRestoration = "auto";
+            }, { once: true });
+        }
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <a class="brand" href="index.html" aria-label="Beranda Laporan Magang Industri" data-home-link>
+            <img class="brand-logo" src="assets/images/logo-fif-group.jpg" alt="Logo FIF GROUP">
+            <span class="brand-copy">
+                <strong>FIF GROUP</strong>
+                <small>Dokumentasi Industri · 2026</small>
+            </span>
+        </a>
+        <nav aria-label="Navigasi utama">
+            <a href="#beranda" aria-current="page" data-home-link>Beranda</a>
+            <a href="perusahaan/index.html">Profil Perusahaan</a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Aktifkan tema terang" aria-pressed="false">
+            <span class="theme-toggle-icon" aria-hidden="true">☼</span>
+            <span class="theme-toggle-label">Terang</span>
+        </button>
+    </header>
+
+    <main id="beranda" class="choice-container">
+        <div class="home-hero">
+            <p class="eyebrow"><span class="status-dot"></span> DOKUMENTASI KEGIATAN · OKTOBER—NOVEMBER 2026</p>
+            <h1>Rekam jejak belajar.<br><span>Langkah menuju profesional.</span></h1>
+            <p class="hero-description">Jelajahi pengalaman magang siswa Rekayasa Perangkat Lunak melalui rangkuman kegiatan, pembelajaran, dan dokumentasi.</p>
+        </div>
+
+        <div class="choice-cards">
+            <a href="alfin/index.html" class="choice-card">
+                <div class="choice-card-top">
+                    <div class="avatar" aria-hidden="true">A</div>
+                    <span class="card-index">FIDUSIA</span>
+                </div>
+                <h2>Laporan Magang Alfin</h2>
+                <p>Lihat profil, aktivitas harian, dan dokumentasi magang Alfin.</p>
+                <span class="card-link">Jelajahi laporan <span aria-hidden="true">↗</span></span>
+            </a>
+
+            <a href="teman/index.html" class="choice-card">
+                <div class="choice-card-top">
+                    <div class="avatar" aria-hidden="true">B</div>
+                    <span class="card-index">FIDUSIA</span>
+                </div>
+                <h2>Laporan Magang Bahtra</h2>
+                <p>Lihat profil, aktivitas harian, dan dokumentasi magang Bahtra.</p>
+                <span class="card-link">Jelajahi laporan <span aria-hidden="true">↗</span></span>
+            </a>
+        </div>
+
+        <section class="experience-section" aria-labelledby="preparation-heading">
+            <div class="experience-section-heading">
+                <p class="eyebrow"><span class="status-dot"></span> REFLEKSI KEGIATAN · DIVISI FIDUSIA</p>
+                <h2 id="preparation-heading">Latar Belakang dan Tujuan Magang</h2>
+                <p>Alasan pelaksanaan dan hal-hal yang ingin dicapai selama menjalani kegiatan magang.</p>
+            </div>
+
+            <div class="experience-grid">
+                <article class="experience-card">
+                    <div class="experience-card-heading">
+                        <span class="experience-card-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8m-8 4h8"/></svg>
+                        </span>
+                        <h2>Latar Belakang Kegiatan Magang</h2>
+                    </div>
+                    <p>Kegiatan Praktik Kerja Lapangan (PKL) atau magang merupakan salah satu bentuk pembelajaran yang memberikan kesempatan kepada siswa untuk mengenal dan memahami dunia kerja secara langsung. Melalui kegiatan ini, siswa dapat menerapkan pengetahuan yang telah diperoleh selama berada di sekolah sekaligus mengembangkan keterampilan, kedisiplinan, tanggung jawab, dan kemampuan berkomunikasi di lingkungan profesional.</p>
+                    <p>Saya melaksanakan kegiatan magang di PT Federal International Finance (FIFGROUP), tepatnya di Cabang 16200 Jakarta Selatan II. Selama menjalani kegiatan magang, saya mendapatkan kesempatan untuk mengenal lingkungan kerja perusahaan pembiayaan, memahami proses administrasi, serta mempelajari berbagai pekerjaan yang berkaitan dengan kegiatan operasional perusahaan, khususnya pada Divisi Fidusia.</p>
+                    <p>Kegiatan magang ini menjadi pengalaman berharga bagi saya karena memberikan gambaran secara langsung mengenai dunia kerja yang berbeda dengan kegiatan pembelajaran di sekolah.</p>
+                </article>
+
+                <article class="experience-card">
+                    <div class="experience-card-heading">
+                        <span class="experience-card-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/><path d="m13 11 6-6"/></svg>
+                        </span>
+                        <h2>Tujuan Kegiatan Magang</h2>
+                    </div>
+                    <ol class="internship-objectives">
+                        <li>Mengenal lingkungan kerja secara langsung, khususnya di perusahaan yang bergerak dalam bidang jasa keuangan dan pembiayaan.</li>
+                        <li>Menambah wawasan mengenai sistem kerja, prosedur administrasi, dan kegiatan operasional di FIFGROUP.</li>
+                        <li>Mempelajari penggunaan aplikasi dan sistem kerja perusahaan, khususnya FIMS dan FIF APPS.</li>
+                        <li>Meningkatkan kedisiplinan, tanggung jawab, ketelitian, dan kemampuan bekerja sama.</li>
+                        <li>Mengembangkan keterampilan komunikasi serta kemampuan beradaptasi dengan lingkungan kerja profesional.</li>
+                        <li>Mendapatkan pengalaman kerja nyata sebagai bekal untuk menghadapi dunia kerja setelah menyelesaikan pendidikan.</li>
+                    </ol>
+                </article>
+            </div>
+        </section>
+
+        <section class="learning-section" aria-labelledby="learning-heading">
+            <div class="learning-heading">
+                <p class="eyebrow"><span class="status-dot"></span> PENGALAMAN KERJA · FIFGROUP</p>
+                <h2 id="learning-heading">APA YANG KAMI PELAJARI?</h2>
+                <p class="learning-intro">Selama menjalani kegiatan magang di FIFGROUP, kami mendapatkan berbagai pengalaman dan pengetahuan baru mengenai dunia kerja, khususnya dalam bidang jasa pembiayaan, administrasi, pengelolaan data konsumen, serta pengarsipan dokumen perusahaan.</p>
+                <p class="learning-caption">Berikut beberapa pengetahuan dan pengalaman yang kami dapatkan selama melaksanakan kegiatan magang.</p>
+            </div>
+
+            <div class="learning-grid">
+                <button class="learning-card" type="button" aria-haspopup="dialog" data-learning-content="learning-content-financing">
+                    <span class="learning-card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 6V4h10v2m-2 8h3"/></svg>
+                    </span>
+                    <span class="learning-card-title">Layanan Pembiayaan FIFGROUP</span>
+                    <span class="learning-card-description">Mengenal berbagai layanan pembiayaan yang tersedia di FIFGROUP.</span>
+                    <span class="learning-card-cta">Klik untuk membaca <span aria-hidden="true">↗</span></span>
+                </button>
+
+                <button class="learning-card" type="button" aria-haspopup="dialog" data-learning-content="learning-content-customer-data">
+                    <span class="learning-card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3 2 0 3.8-.3 5.2-.8"/></svg>
+                    </span>
+                    <span class="learning-card-title">Pengelolaan Data Konsumen</span>
+                    <span class="learning-card-description">Mempelajari proses pengelolaan dan administrasi data konsumen.</span>
+                    <span class="learning-card-cta">Klik untuk membaca <span aria-hidden="true">↗</span></span>
+                </button>
+
+                <button class="learning-card" type="button" aria-haspopup="dialog" data-learning-content="learning-content-fiduciary">
+                    <span class="learning-card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6m-11 5h6m-6 4 2 2 4-4"/></svg>
+                    </span>
+                    <span class="learning-card-title">Proses Roya Fidusia</span>
+                    <span class="learning-card-description">Mengenal proses administrasi penghapusan jaminan fidusia.</span>
+                    <span class="learning-card-cta">Klik untuk membaca <span aria-hidden="true">↗</span></span>
+                </button>
+
+                <button class="learning-card" type="button" aria-haspopup="dialog" data-learning-content="learning-content-application">
+                    <span class="learning-card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                    </span>
+                    <span class="learning-card-title">Pengiriman Aplikasi kepada Kolektor</span>
+                    <span class="learning-card-description">Mengenal alur pengiriman aplikasi dan koordinasi dengan kolektor.</span>
+                    <span class="learning-card-cta">Klik untuk membaca <span aria-hidden="true">↗</span></span>
+                </button>
+
+                <button class="learning-card" type="button" aria-haspopup="dialog" data-learning-content="learning-content-physical-files">
+                    <span class="learning-card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v1"/><path d="M3 8h18l-2 10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="m9 13 3-2 3 2v4H9z"/></svg>
+                    </span>
+                    <span class="learning-card-title">Pemisahan Berkas Fisik Fidusia</span>
+                    <span class="learning-card-description">Belajar mengelompokkan dan memisahkan dokumen fisik fidusia.</span>
+                    <span class="learning-card-cta">Klik untuk membaca <span aria-hidden="true">↗</span></span>
+                </button>
+
+                <button class="learning-card" type="button" aria-haspopup="dialog" data-learning-content="learning-content-bpkb">
+                    <span class="learning-card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8m-8 4h5m2-6 2 2-2 2"/></svg>
+                    </span>
+                    <span class="learning-card-title">Input Data Berdasarkan Berkas BPKB</span>
+                    <span class="learning-card-description">Mengenal proses input data konsumen melalui dokumen BPKB motor.</span>
+                    <span class="learning-card-cta">Klik untuk membaca <span aria-hidden="true">↗</span></span>
+                </button>
+            </div>
+
+            <p class="learning-closing">Melalui berbagai kegiatan tersebut, kami mendapatkan pengalaman baru mengenai dunia kerja dan memahami bahwa ketelitian, tanggung jawab, kerja sama, serta kedisiplinan merupakan hal penting dalam menjalankan pekerjaan di lingkungan perusahaan.</p>
+
+            <dialog class="learning-modal" id="learningModal" aria-labelledby="learning-modal-title" aria-describedby="learning-modal-body">
+                <div class="learning-modal-panel">
+                    <button class="learning-modal-x" type="button" aria-label="Tutup penjelasan">×</button>
+                    <div class="learning-modal-heading">
+                        <span class="learning-modal-icon" aria-hidden="true"></span>
+                        <div>
+                            <p class="learning-modal-kicker">PENGETAHUAN DAN PENGALAMAN</p>
+                            <h3 id="learning-modal-title"></h3>
+                        </div>
+                    </div>
+                    <div class="learning-modal-body" id="learning-modal-body"></div>
+                    <div class="learning-modal-actions">
+                        <button class="learning-modal-close" type="button">Tutup</button>
+                    </div>
+                </div>
+            </dialog>
+
+            <template id="learning-content-financing">
+                <p>Kami mempelajari bahwa FIFGROUP memiliki beberapa layanan pembiayaan dengan fungsi dan kebutuhan konsumen yang berbeda-beda, antara lain:</p>
+                <ul>
+                    <li><strong>FIFASTRA:</strong> pembiayaan sepeda motor Honda.</li>
+                    <li><strong>DANASTRA:</strong> layanan pembiayaan dana tunai.</li>
+                    <li><strong>FINATRA:</strong> pembiayaan untuk pengembangan usaha.</li>
+                    <li><strong>SPEKTRA:</strong> pembiayaan barang elektronik dan kebutuhan rumah tangga.</li>
+                    <li><strong>AMITRA:</strong> layanan pembiayaan berbasis prinsip syariah.</li>
+                </ul>
+            </template>
+            <template id="learning-content-customer-data">
+                <p>Kami mendapatkan pengetahuan mengenai proses pengelolaan data konsumen, mulai dari memahami administrasi data hingga mengenal proses penghapusan data melalui roya fidusia.</p>
+                <p>Dari kegiatan tersebut, kami belajar bahwa ketelitian dan kerahasiaan data merupakan hal penting dalam lingkungan perusahaan pembiayaan.</p>
+            </template>
+            <template id="learning-content-fiduciary">
+                <p>Kami mempelajari proses roya fidusia, yaitu proses penghapusan jaminan fidusia setelah kewajiban pembiayaan terkait telah diselesaikan sesuai ketentuan.</p>
+                <p>Kami mendapatkan gambaran mengenai pentingnya proses administrasi tersebut dalam pengelolaan dokumen perusahaan pembiayaan.</p>
+            </template>
+            <template id="learning-content-application">
+                <p>Kami mempelajari proses pengiriman aplikasi kepada kolektor sebagai bagian dari kegiatan administrasi dan koordinasi pekerjaan.</p>
+                <p>Dari kegiatan ini, kami memahami pentingnya ketepatan pengiriman dokumen dan koordinasi antarbagian dalam mendukung pekerjaan perusahaan.</p>
+            </template>
+            <template id="learning-content-physical-files">
+                <p>Kami mendapatkan pengalaman dalam memisahkan dan mengelompokkan berkas fisik fidusia.</p>
+                <p>Kegiatan ini mengajarkan kami pentingnya kerapian, ketelitian, dan keteraturan dalam pengarsipan dokumen agar lebih mudah ditemukan ketika dibutuhkan.</p>
+            </template>
+            <template id="learning-content-bpkb">
+                <p>Kami mendapatkan kesempatan untuk mempelajari proses input data konsumen berdasarkan berkas BPKB motor.</p>
+                <p>Dari kegiatan tersebut, kami belajar mengenali dokumen kendaraan, memahami informasi yang diperlukan untuk administrasi, serta pentingnya ketelitian dalam memasukkan data ke sistem perusahaan.</p>
+            </template>
+        </section>
+
+        <section class="experience-section" aria-labelledby="challenge-heading">
+            <div class="experience-section-heading">
+                <p class="eyebrow"><span class="status-dot"></span> TANTANGAN DAN PEMBELAJARAN · DIVISI FIDUSIA</p>
+                <h2 id="challenge-heading">Kendala dan Solusi Selama Magang</h2>
+                <p>Tantangan yang dihadapi dan pembelajaran yang diperoleh selama menjalani kegiatan magang di FIFGROUP.</p>
+            </div>
+
+            <div class="experience-grid">
+                <article class="experience-card">
+                    <div class="experience-card-heading">
+                        <span class="experience-card-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></svg>
+                        </span>
+                        <h2>Kendala Selama Kegiatan Magang</h2>
+                    </div>
+                    <p>Selama menjalani kegiatan magang di FIFGROUP, saya mengalami beberapa kendala, terutama pada awal kegiatan ketika pertama kali menggunakan aplikasi FIMS dan FIF APPS. Saya masih belum memahami sepenuhnya fungsi, alur penggunaan, serta langkah-langkah yang harus dilakukan dalam mengoperasikan kedua sistem tersebut.</p>
+                    <p>Hal ini menjadi tantangan tersendiri bagi saya karena sebelumnya belum pernah menggunakan aplikasi tersebut dalam kegiatan pembelajaran di sekolah maupun pengalaman lainnya.</p>
+                </article>
+
+                <article class="experience-card">
+                    <div class="experience-card-heading">
+                        <span class="experience-card-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6m-5 4h4m-2-20a7 7 0 0 0-4 12.7c.8.6 1 1.3 1 2.3h6c0-1 .2-1.7 1-2.3A7 7 0 0 0 12 2Z"/><path d="m12 6 .7 2.1L15 9l-2.3.9L12 12l-.7-2.1L9 9l2.3-.9z"/></svg>
+                        </span>
+                        <h2>Solusi dan Cara Mengatasi Kendala</h2>
+                    </div>
+                    <p>Untuk mengatasi kendala tersebut, saya berinisiatif untuk bertanya dan meminta arahan kepada pembimbing saya di Divisi Fidusia, yaitu Ibu Desi Atalia. Beliau memberikan penjelasan, arahan, serta bimbingan mengenai cara menggunakan aplikasi FIMS dan FIF APPS dengan benar.</p>
+                    <p>Melalui arahan dan kesempatan untuk mempraktikkannya secara langsung, saya mulai memahami fungsi dan alur kerja kedua aplikasi tersebut. Seiring berjalannya waktu, saya menjadi lebih terbiasa dan akhirnya mampu mengoperasikan sistem FIMS dan FIF APPS dengan lancar.</p>
+                    <p>Pengalaman ini mengajarkan saya bahwa kemauan untuk bertanya, belajar, dan menerima arahan merupakan hal penting ketika menghadapi pekerjaan atau hal baru di lingkungan kerja.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Laporan Magang Alfin dan Bahtra <span class="footer-divider">/</span> SMKN 20 Jakarta</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

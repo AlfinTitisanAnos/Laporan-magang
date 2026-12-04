@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Magang - Alfin</title>
+    <script>
+        try {
+            const savedTheme = localStorage.getItem("magang-color-theme");
+            if (savedTheme === "light" || savedTheme === "dark") {
+                document.documentElement.dataset.theme = savedTheme;
+            }
+        } catch (error) {
+            if (error.name !== "SecurityError") {
+                throw error;
+            }
+            console.warn("Theme preference could not be restored in this browser context.");
+        }
+    </script>
+    <script>
+        const introNavigation = performance.getEntriesByType("navigation")[0];
+        const isReloadNavigation = Boolean(introNavigation && introNavigation.type === "reload");
+        let showMagangIntro = isReloadNavigation;
+        try {
+            if (isReloadNavigation) {
+                sessionStorage.setItem("magang-intro-visited", "true");
+            } else if (introNavigation && introNavigation.type === "back_forward") {
+                showMagangIntro = false;
+            } else {
+                showMagangIntro = sessionStorage.getItem("magang-intro-visited") !== "true";
+                if (showMagangIntro) {
+                    sessionStorage.setItem("magang-intro-visited", "true");
+                }
+            }
+        } catch (error) {
+            if (error.name !== "SecurityError") {
+                throw error;
+            }
+            console.warn("Intro preference could not be stored in this browser context.");
+            showMagangIntro = isReloadNavigation || !(introNavigation && introNavigation.type === "back_forward");
+        }
+        window.showMagangIntro = showMagangIntro;
+        if (showMagangIntro) {
+            document.documentElement.classList.add("intro-pending");
+        }
+    </script>
+    <script>
+        const navigationEntry = performance.getEntriesByType("navigation")[0];
+        if (navigationEntry && navigationEntry.type === "reload") {
+            history.scrollRestoration = "manual";
+            if (window.location.hash) {
+                history.replaceState(history.state, "", window.location.pathname + window.location.search);
+            }
+            const resetPageScroll = () => {
+                const previousScrollBehavior = document.documentElement.style.scrollBehavior;
+                document.documentElement.style.scrollBehavior = "auto";
+                window.scrollTo(0, 0);
+                window.requestAnimationFrame(() => {
+                    window.scrollTo(0, 0);
+                    window.requestAnimationFrame(() => {
+                        window.scrollTo(0, 0);
+                        document.documentElement.style.scrollBehavior = previousScrollBehavior;
+                    });
+                });
+            };
+            resetPageScroll();
+            window.addEventListener("pageshow", () => {
+                resetPageScroll();
+                window.setTimeout(resetPageScroll, 0);
+            }, { once: true });
+            window.addEventListener("pagehide", () => {
+                history.scrollRestoration = "auto";
+            }, { once: true });
+        }
+    </script>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-person="alfin">
+
+    <header class="main-header">
+        <a class="brand" href="../index.html" aria-label="Kembali ke beranda" data-home-link>
+            <img class="brand-logo" src="../assets/images/logo-fif-group.jpg" alt="Logo FIF GROUP">
+            <span class="brand-copy">
+                <strong>FIF GROUP</strong>
+                <small>SMKN 20 Jakarta · 2026</small>
+            </span>
+        </a>
+        <nav aria-label="Navigasi laporan">
+            <a href="../index.html" data-home-link>Beranda Laporan</a>
+            <a href="#aktivitas">Daily Activity</a>
+            <a href="#dokumentasi">Dokumentasi</a>
+            <a href="#tentang">Tentang Saya</a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Aktifkan tema terang" aria-pressed="false">
+            <span class="theme-toggle-icon" aria-hidden="true">☼</span>
+            <span class="theme-toggle-label">Terang</span>
+        </button>
+    </header>
+
+    <section class="hero student-hero">
+        <div class="hero-content">
+            <div class="student-identity">
+                <div class="student-identity-copy">
+                    <p class="eyebrow"><span class="status-dot"></span> LAPORAN KEGIATAN MAGANG INDUSTRI</p>
+                    <h1>Alfin Dzaky Mumtazam</h1>
+                    <p class="student-motto">Belajar membangun. Bertumbuh lewat pengalaman.</p>
+                    <div class="student-details" aria-label="Biodata Alfin">
+                        <span>Kelas XI</span>
+                        <span>SMKN 20 Jakarta</span>
+                        <span>Rekayasa Perangkat Lunak</span>
+                    </div>
+                    <div class="hero-meta"><span class="meta-icon" aria-hidden="true">◷</span> 1 Oktober — 30 November 2026</div>
+                </div>
+                <img class="student-identity-photo" src="assets/images/profile/alfin.jpeg" alt="Foto Alfin Dzaky Mumtazam">
+            </div>
+        </div>
+    </section>
+
+    <main class="content">
+
+        <section id="aktivitas" class="section">
+            <div class="section-heading">
+                <span class="section-number">01 / JURNAL</span>
+                <h2>Daily Activity Alfin</h2>
+                <p class="section-intro">Dokumentasi kegiatan dan pembelajaran selama pelaksanaan magang, disusun berdasarkan tanggal.</p>
+            </div>
+
+            <label class="search-label" for="searchActivity">Pencarian aktivitas</label>
+            <p class="search-help">Temukan catatan berdasarkan tanggal, nama kegiatan, deskripsi, atau hasil.</p>
+            <div class="search-wrap">
+                <span class="search-icon" aria-hidden="true">⌕</span>
+                <input type="search" id="searchActivity"
+                       placeholder="Contoh: Roya Fidusia atau 1 Oktober..." aria-label="Cari aktivitas berdasarkan tanggal atau kata kunci">
+                <span class="search-hint">Cari</span>
+            </div>
+
+            <div id="activityList" aria-live="polite"></div>
+        </section>
+
+        <section id="dokumentasi" class="section">
+            <div class="section-heading">
+                <span class="section-number">02 / GALERI</span>
+                <h2>Dokumentasi Alfin</h2>
+                <p class="section-intro">Kumpulan foto kegiatan sebagai dokumentasi pelaksanaan magang.</p>
+            </div>
+
+            <div class="gallery" aria-label="Galeri dokumentasi magang Alfin">
+                <figure class="gallery-card">
+                    <button class="gallery-item" type="button" data-full="assets/images/dokumentasi/alfin-dokumentasi-01.jpeg" aria-label="Perbesar foto: Kegiatan pengarsipan bersama peserta magang">
+                        <img src="assets/images/dokumentasi/alfin-dokumentasi-01.jpeg" alt="Alfin dan rekan magang menata berkas dalam kegiatan pengarsipan" loading="lazy">
+                        <span class="gallery-expand" aria-hidden="true">⤢</span>
+                    </button>
+                    <figcaption>Kegiatan pengarsipan dan penataan berkas Danastra.</figcaption>
+                </figure>
+                <figure class="gallery-card">
+                    <button class="gallery-item" type="button" data-full="assets/images/dokumentasi/alfin-dokumentasi-02.jpeg" aria-label="Perbesar foto: Alfin mengoperasikan komputer">
+                        <img src="assets/images/dokumentasi/alfin-dokumentasi-02.jpeg" alt="Alfin mengoperasikan komputer selama kegiatan magang" loading="lazy">
+                        <span class="gallery-expand" aria-hidden="true">⤢</span>
+                    </button>
+                    <figcaption>Roya Fidusia dan Aplikasi kontrak.</figcaption>
+                </figure>
+                <figure class="gallery-card">
+                    <button class="gallery-item" type="button" data-full="assets/images/dokumentasi/alfin-dokumentasi-03.jpeg" aria-label="Perbesar foto: Berkas administrasi magang">
+                        <img src="assets/images/dokumentasi/alfin-dokumentasi-03.jpeg" alt="Tumpukan berkas administrasi yang menjadi dokumentasi kegiatan magang" loading="lazy">
+                        <span class="gallery-expand" aria-hidden="true">⤢</span>
+                    </button>
+                    <figcaption>Dokumentasi berkas Danastra yang dikirim dari kios.</figcaption>
+                </figure>
+            </div>
+
+        </section>
+
+        <section id="tentang" class="section">
+            <div class="section-heading">
+                <span class="section-number">03 / PESERTA</span>
+                <h2>Tentang Saya</h2>
+                <p class="section-intro">Rincian kompetensi dan pengalaman yang diperoleh selama kegiatan magang.</p>
+            </div>
+            <div class="profile-details">
+                <p><b>Jurusan:</b> Rekayasa Perangkat Lunak</p>
+                <p><b>Tempat Magang:</b> FIF GROUP</p>
+                <p><b>Kompetensi:</b> FIDUSIA</p>
+                <p><b>Software:</b> FIMS dan FIF APPS</p>
+                <p class="profile-experience"><b>Pengalaman:</b> Pengalaman Selama Magang
+Selama magang di PT Federal International Finance (FIFGROUP), saya mendapatkan banyak pengalaman baru tentang dunia kerja, khususnya di perusahaan leasing atau pembiayaan.
+Saya belajar mengenal jenis-jenis produk dan layanan perusahaan, seperti NMC, UFI, dan lainnya. Saya juga mempelajari struktur organisasi perusahaan serta tugas dari setiap bagian.
+Selain itu, saya mendapatkan pengalaman dalam mengelola data customer, menggunakan aplikasi kerja, serta membantu proses Roya Fidusia dan Aplikasi Kontrak.
+Pengalaman bekerja di perusahaan sangat berbeda dengan belajar di sekolah. Di dunia kerja, saya dituntut untuk lebih disiplin, teliti, bertanggung jawab, dan mampu bekerja sama dengan orang lain.
+Dari kegiatan magang ini, saya menjadi lebih memahami dunia kerja dan mendapatkan bekal pengalaman untuk masa depan.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Laporan Magang Industri <span class="footer-divider">/</span> Alfin <span class="footer-divider">/</span> SMKN 20 Jakarta <span class="footer-divider">/</span> Oktober—November 2026</p>
+    </footer>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>
